@@ -7,10 +7,20 @@
     <generator>Source Themes Academic (https://sourcethemes.com/academic/)</generator>
     <language>en-us</language>
     <copyright>&amp;copy; 2018-{year}</copyright>
-    <lastBuildDate>Wed, 01 Apr 2026 00:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Tue, 01 Sep 2026 00:00:00 +0000</lastBuildDate>
     
 	    <atom:link href="https://gogoduck912.github.io/project/index.xml" rel="self" type="application/rss+xml" />
     
+    
+    <item>
+      <title>Gemini</title>
+      <link>https://gogoduck912.github.io/project/gemini/</link>
+      <pubDate>Tue, 01 Sep 2026 00:00:00 +0000</pubDate>
+      
+      <guid>https://gogoduck912.github.io/project/gemini/</guid>
+      <description>&lt;p&gt;Gemini is Google&amp;rsquo;s most capable family of AI models, built from the ground up to be natively multimodal: it understands and reasons across text, code, images, audio, and video. Gemini 3.8 delivers significant gains in software engineering, multi-step reasoning, and agentic workflows. It plans, uses tools, and completes complex tasks end to end. The 3.8 generation also brings Gemini Live to new levels of real-time, natural conversation with native visual understanding, as well as expressive speech generation. Across the family, Gemini 3.8 pushes the frontier of intelligence per unit of cost, from fast and efficient Flash models to deep reasoning, powering Google products and developers worldwide.&lt;/p&gt;
+</description>
+    </item>
     
     <item>
       <title>Gemma</title>

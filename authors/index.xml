@@ -333,15 +333,14 @@
       <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
       
       <guid>https://gogoduck912.github.io/authors/admin/</guid>
-      <description>&lt;p&gt;I am a &lt;span class=&#34;senior-title&#34; hidden&gt;Senior &lt;/span&gt;Research Scientist at Google Research. My long-term goal is generalist models that perceive, imagine, and act in digital and physical worlds, and I believe the path runs through efficiency: models that scale further on the same compute and run fast enough to interact with the world in real time.&lt;/p&gt;
-&lt;p&gt;At Google, I work on LLM pretraining efficiency (Gemini, Gemma) and inference efficiency for multimodal generation (Veo, Genie). Previously, I worked at Alibaba (Qwen team), Baidu Research, and 360 Research.&lt;/p&gt;
+      <description>&lt;p&gt;I am a &lt;span class=&#34;senior-title&#34; hidden&gt;Senior &lt;/span&gt;Research Scientist at Google Research. My long-term goal is generalist models that perceive, reason, and act in digital and physical worlds, and I believe the path runs through efficiency: models that scale further on the same compute and think fast enough to act in the world in real time.&lt;/p&gt;
 &lt;p&gt;I am exploring how foundation models move from passive generation to real-time reasoning and action:&lt;/p&gt;
 &lt;ul&gt;
 &lt;li&gt;Scaling unified transformers on internet-scale multimodal data into generalist LLMs and world models.&lt;/li&gt;
 &lt;li&gt;Bridging multimodal generative models with System 2 reasoning and causal/physical consistency, toward agents that plan and act.&lt;/li&gt;
 &lt;li&gt;Treating latency and compute efficiency as first-class problems, making LLMs and world models stream fast enough for real-time interaction and physical execution.&lt;/li&gt;
 &lt;/ul&gt;
-&lt;p&gt;I&amp;rsquo;m always happy to chat about efficient LLM pretraining, multimodal LLMs, world models, and robot foundation models, and welcome collaborations across industry and academia. Authorized to work in the US and Australia.&lt;/p&gt;
+&lt;p&gt;I&amp;rsquo;m always happy to chat about efficient LLM pretraining, multimodal LLMs, world models, and embodied reasoning, and welcome collaborations across industry and academia. Authorized to work in the US and Australia.&lt;/p&gt;
 &lt;blockquote&gt;
 &lt;p&gt;To accelerate the advent of machine intelligence and sustainable future&lt;/p&gt;
 &lt;/blockquote&gt;
