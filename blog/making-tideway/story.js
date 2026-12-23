@@ -93,38 +93,43 @@
     const modal = id('cinema'), screen = id('screen'), direct = id('direct'), trial = id('duet')
     const link = id('takefilm').href
     const canonical = document.querySelector('link[rel=canonical]').href
-    const route = /^#watch(?:-(\d{1,2}))?$/
+    const route = /^#(?:watch(?:-(\d{1,2}))?|ride)$/
+    const ride = document.querySelector('.ride-jump')
     let returnTo = '', opener
-    function play(at, user, source){
+    function play(at, user, source, realTime = false){
       const seconds = Math.max(0, Math.min(59, Math.floor(at)))
-      direct.href = link + (seconds ? '&t=' + seconds + 's' : '')
+      direct.href = realTime ? ride.href : link + (seconds ? '&t=' + seconds + 's' : '')
+      modal.classList.toggle('ride-show', realTime)
+      const name = realTime ? 'Tideway · Real-time gameplay' : 'Making Tideway'
+      id('cinema-title').textContent = name
+      modal.setAttribute('aria-label', name)
       if (!modal.showModal) {
         location.assign(direct.href)
         return
       }
       if (!modal.open) {
-        opener = source || document.querySelector('.watch')
+        opener = source || (realTime ? ride : document.querySelector('.watch'))
         returnTo = route.test(location.hash) ? '' : location.hash
         trial.pause()
         modal.showModal()
         id('close').focus({preventScroll:true})
       }
-      if (user) history.replaceState(null,'','#watch' + (seconds ? '-' + seconds : ''))
+      if (user) history.replaceState(null,'', realTime ? '#ride' : '#watch' + (seconds ? '-' + seconds : ''))
       // The player is created on demand. Reading the article sends no requests to YouTube.
       const player = document.createElement('iframe')
-      player.title = 'Making Tideway · A one-minute film by Peike Li'
+      player.title = realTime ? '12 seconds of real-time play on my MacBook Pro' : 'Making Tideway · A one-minute film by Peike Li'
       player.allow = 'autoplay; encrypted-media; fullscreen; picture-in-picture; web-share'
       player.allowFullscreen = true
       player.referrerPolicy = 'strict-origin-when-cross-origin'
-      const url = new URL(screen.dataset.embed)
+      const url = new URL(realTime ? screen.dataset.realEmbed : screen.dataset.embed)
       url.search = new URLSearchParams({autoplay:1, playsinline:1, rel:0, start:seconds})
       player.src = url
       screen.replaceChildren(player)
     }
-    all('[data-time]').forEach(control => control.addEventListener('click', e => {
+    all('[data-time], [data-real]').forEach(control => control.addEventListener('click', e => {
       if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return
       e.preventDefault()
-      play(Number(control.dataset.time), true, control)
+      play(Number(control.dataset.time || 0), true, control, control.hasAttribute('data-real'))
     }))
     id('close').addEventListener('click', () => modal.close())
     modal.addEventListener('click', e => { if (e.target === modal) modal.close() })
@@ -135,7 +140,7 @@
     })
     function fromLink(){
       const match = location.hash.match(route)
-      if(match) play(Number(match[1] || 0), false)
+      if(match) play(Number(match[1] || 0), false, null, location.hash === '#ride')
       else if (modal.open) modal.close()
     }
     window.addEventListener('hashchange', fromLink)
@@ -161,7 +166,7 @@
           clearTimeout(timeout)
           try {
             await navigator.clipboard.writeText(target)
-            status.textContent = button.dataset.copy === '#watch' ? 'Film link copied.' : button.dataset.copy === '#trial' ? 'Jump test link copied.' : 'Story link copied.'
+            status.textContent = button.dataset.copy === '#watch' ? 'Film link copied.' : button.dataset.copy === '#trial' ? 'Jump test link copied.' : button.dataset.copy === '#ride' ? 'Gameplay link copied.' : 'Story link copied.'
             timeout = setTimeout(() => {status.textContent = ''}, 3600)
           } catch {
             status.textContent = target
