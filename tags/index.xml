@@ -7,11 +7,20 @@
     <generator>Source Themes Academic (https://sourcethemes.com/academic/)</generator>
     <language>en-us</language>
     <copyright>&amp;copy; 2018-{year}</copyright>
-    <lastBuildDate>Tue, 01 Sep 2026 00:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Tue, 22 Dec 2026 20:00:00 +0000</lastBuildDate>
     
 	    <atom:link href="https://gogoduck912.github.io/tags/index.xml" rel="self" type="application/rss+xml" />
     
     
+    <item>
+      <title>Interactive</title>
+      <link>https://gogoduck912.github.io/tags/interactive/</link>
+      <pubDate>Tue, 22 Dec 2026 20:00:00 +0000</pubDate>
+
+      <guid>https://gogoduck912.github.io/tags/interactive/</guid>
+      <description></description>
+    </item>
+
     <item>
       <title>Deep Learning</title>
       <link>https://gogoduck912.github.io/tags/deep-learning/</link>

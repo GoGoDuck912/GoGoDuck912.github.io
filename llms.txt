@@ -20,6 +20,7 @@
 
 ## Blog
 
+- [Making Tideway](https://gogoduck912.github.io/blog/making-tideway/): A one-minute film and interactive article on building a Sydney Harbour water sports game in Godot with AI, OpenStreetMap and a playable wave experiment
 - [Half the 'AI APIs' You're Buying Are Lying to You](https://gogoduck912.github.io/blog/middlemen/): Investigation into the AI API middleman economy, where 45% of audited providers serve fake models and some routers inject malware
 - [World Models: Three Fights, One Question](https://gogoduck912.github.io/blog/world-model-debates/): Whether to generate pixels, whether video models grasp physics, whether an LLM is already a world model -- three debates that are really one
 - [Time Is the Missing Modality](https://gogoduck912.github.io/blog/time-aware-llm/): Three labs call their models "time-aware" and mean three different things; naming it correctly defines the next era of LLM design

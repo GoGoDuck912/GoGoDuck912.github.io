@@ -1,0 +1,71 @@
+﻿1
+00:00:00,120 --> 00:00:02,860
+I turned a map of Sydney into a game with AI.
+
+2
+00:00:03,180 --> 00:00:06,580
+I drew the shoreline with OpenStreetMap.
+
+3
+00:00:06,950 --> 00:00:10,420
+I used depth data to shape the seabed.
+
+4
+00:00:10,630 --> 00:00:11,750
+[Water rushes past]
+
+5
+00:00:11,990 --> 00:00:15,280
+Making Tideway
+
+6
+00:00:16,690 --> 00:00:20,450
+AI helped me turn building footprints into a skyline.
+
+7
+00:00:21,300 --> 00:00:24,100
+I brought in a model of the Opera House.
+
+8
+00:00:24,720 --> 00:00:27,050
+[A ferry passes the Opera House]
+
+9
+00:00:27,960 --> 00:00:30,470
+The waves were too uniform.
+
+10
+00:00:30,660 --> 00:00:33,900
+I asked AI to mix waves from different directions.
+
+11
+00:00:34,120 --> 00:00:36,410
+[Water reflects the sky]
+
+12
+00:00:38,290 --> 00:00:41,690
+I sampled waves at five points under the hull.
+
+13
+00:00:43,300 --> 00:00:45,430
+Then I hit the throttle.
+
+14
+00:00:45,760 --> 00:00:47,430
+[Music drops away]
+
+15
+00:00:48,060 --> 00:00:49,640
+[Splash, then the music swells]
+
+16
+00:00:50,540 --> 00:00:52,970
+[A windsurfer changes direction]
+
+17
+00:00:53,210 --> 00:00:55,640
+[The jet ski heads for the Harbour Bridge]
+
+18
+00:00:57,210 --> 00:00:59,950
+Tideway · An open-source game by Peike Li

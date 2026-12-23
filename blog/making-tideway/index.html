@@ -1,0 +1,399 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Making Tideway · How I built Sydney Harbour in Godot with AI | Peike Li</title>
+<meta name="description" content="I pressed jump once. My jet ski left the water twice. Watch Sydney Harbour take shape in 60 seconds, then try the wave simulation and replay both jumps.">
+<meta name="author" content="Peike Li">
+<meta name="theme-color" content="#FBFAF7">
+<meta name="color-scheme" content="light">
+<meta name="robots" content="index,follow,max-image-preview:large,max-video-preview:-1">
+<link rel="canonical" href="https://gogoduck912.github.io/blog/making-tideway/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Peike Li · Writing">
+<meta property="og:locale" content="en_AU">
+<meta property="og:title" content="Making Tideway · From a map of Sydney to a game with AI">
+<meta property="og:description" content="I pressed jump once. My jet ski left the water twice. Watch Sydney Harbour take shape in 60 seconds, then try the wave simulation and replay both jumps.">
+<meta property="og:url" content="https://gogoduck912.github.io/blog/making-tideway/">
+<meta property="og:image" content="https://gogoduck912.github.io/blog/making-tideway/og-card.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A blue wireframe jet ski turns into the finished game above Sydney Harbour, with the Opera House in the background.">
+<meta property="article:published_time" content="2026-12-22T20:00:00Z">
+<meta property="article:section" content="Interactive">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:creator" content="@peikeli912">
+<meta name="twitter:site" content="@peikeli912">
+<meta name="twitter:title" content="Making Tideway · How I built Sydney Harbour with AI">
+<meta name="twitter:description" content="I pressed jump once. My jet ski left the water twice. Watch Sydney Harbour take shape in 60 seconds, then try the wave simulation and replay both jumps.">
+<meta name="twitter:image" content="https://gogoduck912.github.io/blog/making-tideway/og-card.jpg">
+<meta name="twitter:image:alt" content="A blue wireframe jet ski turns into the finished game above Sydney Harbour, with the Opera House in the background.">
+<link rel="icon" href="media/mark.svg" type="image/svg+xml">
+<link rel="preload" as="image" href="media/ride.webp" fetchpriority="high">
+<link rel="preload" as="image" href="media/frame.webp" fetchpriority="high">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,700;9..144,900&family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600;8..60,700&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="story.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "@id": "https://gogoduck912.github.io/blog/making-tideway/#story",
+      "headline": "Making Tideway",
+      "description": "I pressed jump once. My jet ski left the water twice. Watch Sydney Harbour take shape in 60 seconds, then try the wave simulation and replay both jumps.",
+      "image": [
+        "https://gogoduck912.github.io/blog/making-tideway/og-card.jpg",
+        "https://gogoduck912.github.io/blog/making-tideway/media/share.jpg"
+      ],
+      "datePublished": "2026-12-22T20:00:00Z",
+      "dateModified": "2026-12-22T20:00:00Z",
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://gogoduck912.github.io/blog/making-tideway/"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "Peike Li",
+        "url": "https://gogoduck912.github.io/",
+        "sameAs": [
+          "https://x.com/peikeli912",
+          "https://www.youtube.com/channel/UCiKDntk6JIX95Hsn8AAXgFQ",
+          "https://github.com/GoGoDuck912"
+        ]
+      },
+      "url": "https://gogoduck912.github.io/blog/making-tideway/",
+      "inLanguage": "en",
+      "articleSection": "Interactive",
+      "video": {
+        "@type": "VideoObject",
+        "@id": "https://gogoduck912.github.io/blog/making-tideway/#video",
+        "name": "I Turned a Map of Sydney Harbour Into a Game with AI",
+        "description": "How I turned a map of Sydney Harbour into a water sports game with AI. A one-minute film with in-engine scenes and animated diagrams.",
+        "thumbnailUrl": [
+          "https://gogoduck912.github.io/blog/making-tideway/media/share.jpg",
+          "https://gogoduck912.github.io/blog/making-tideway/og-card.jpg"
+        ],
+        "duration": "PT1M",
+        "uploadDate": "2026-12-22T21:08:00-08:00",
+        "inLanguage": "en",
+        "creator": {
+          "@type": "Person",
+          "name": "Peike Li",
+          "url": "https://gogoduck912.github.io/"
+        },
+        "hasPart": [
+          {
+            "@type": "Clip",
+            "name": "From map to game",
+            "startOffset": 0,
+            "endOffset": 3,
+            "url": "https://www.youtube.com/watch?v=uHut1D5Qumg&t=0s"
+          },
+          {
+            "@type": "Clip",
+            "name": "Tracing the shoreline",
+            "startOffset": 3,
+            "endOffset": 7,
+            "url": "https://www.youtube.com/watch?v=uHut1D5Qumg&t=3s"
+          },
+          {
+            "@type": "Clip",
+            "name": "The seabed and the harbour",
+            "startOffset": 7,
+            "endOffset": 16,
+            "url": "https://www.youtube.com/watch?v=uHut1D5Qumg&t=7s"
+          },
+          {
+            "@type": "Clip",
+            "name": "Building the skyline",
+            "startOffset": 16,
+            "endOffset": 21,
+            "url": "https://www.youtube.com/watch?v=uHut1D5Qumg&t=16s"
+          },
+          {
+            "@type": "Clip",
+            "name": "Sydney Opera House",
+            "startOffset": 21,
+            "endOffset": 28,
+            "url": "https://www.youtube.com/watch?v=uHut1D5Qumg&t=21s"
+          },
+          {
+            "@type": "Clip",
+            "name": "Mixing the waves",
+            "startOffset": 28,
+            "endOffset": 38,
+            "url": "https://www.youtube.com/watch?v=uHut1D5Qumg&t=28s"
+          },
+          {
+            "@type": "Clip",
+            "name": "Five points under the hull",
+            "startOffset": 38,
+            "endOffset": 43,
+            "url": "https://www.youtube.com/watch?v=uHut1D5Qumg&t=38s"
+          },
+          {
+            "@type": "Clip",
+            "name": "Riding the harbour",
+            "startOffset": 43,
+            "endOffset": 56,
+            "url": "https://www.youtube.com/watch?v=uHut1D5Qumg&t=43s"
+          },
+          {
+            "@type": "Clip",
+            "name": "Tideway",
+            "startOffset": 56,
+            "endOffset": 60,
+            "url": "https://www.youtube.com/watch?v=uHut1D5Qumg&t=56s"
+          }
+        ],
+        "embedUrl": "https://www.youtube-nocookie.com/embed/uHut1D5Qumg",
+        "url": "https://www.youtube.com/watch?v=uHut1D5Qumg"
+      },
+      "about": {
+        "@type": "VideoGame",
+        "name": "Tideway",
+        "url": "https://github.com/GoGoDuck912/Tideway",
+        "gamePlatform": "macOS",
+        "author": {
+          "@type": "Person",
+          "name": "Peike Li",
+          "url": "https://gogoduck912.github.io/"
+        },
+        "playMode": "https://schema.org/SinglePlayer",
+        "genre": "Water sports"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Peike Li",
+          "item": "https://gogoduck912.github.io/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Writing",
+          "item": "https://gogoduck912.github.io/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Making Tideway",
+          "item": "https://gogoduck912.github.io/blog/making-tideway/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<script>document.documentElement.classList.add("js")</script>
+<script defer src="traces.js"></script>
+<script defer src="story.js"></script>
+<script defer src="studio.js"></script>
+<script>
+  if (location.hostname === 'gogoduck912.github.io') {
+    const tag = document.createElement('script')
+    tag.async = true
+    tag.src = 'https://www.googletagmanager.com/gtag/js?id=G-JTFM1G9ZQK'
+    document.head.appendChild(tag)
+    window.dataLayer = window.dataLayer || []
+    window.gtag = function() { window.dataLayer.push(arguments) }
+    window.gtag('js',new Date())
+    window.gtag('config','G-JTFM1G9ZQK')
+  }
+</script>
+</head>
+<body id="top">
+<a class="skip" href="#film">Skip to the film</a>
+<header class="topbar">
+  <div class="inner">
+    <div class="row">
+      <div class="signature"><a href="/">Peike Li</a> &middot; <a href="/blog/">Writing</a></div>
+      <nav aria-label="Article">
+        <span class="timing">4 min read</span>
+        <a href="https://www.youtube.com/watch?v=uHut1D5Qumg" data-time="0" class="bar-watch" aria-label="Watch the one-minute film"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M3 1.9Q3 .8 4.2 1.45L14 7.4Q15 8 14 8.6L4.2 14.55Q3 15.2 3 14Z"/></svg>Film<span> · 1:00</span></a>
+        <a class="bar-code" href="https://github.com/GoGoDuck912/Tideway">GitHub <span aria-hidden="true">↗</span></a>
+      </nav>
+    </div>
+    <div id="readProgress" aria-hidden="true"></div>
+  </div>
+</header>
+<main>
+<article>
+<header class="headline wrap">
+  <div class="kicker">Interactive &middot; Game development</div>
+  <h1>Making Tideway<span aria-hidden="true">.</span></h1>
+  <p class="dek">How I turned a map of Sydney Harbour into a water sports game with AI.</p>
+  <div class="byline">
+    <span>By <strong><a href="/">Peike Li</a></strong></span>
+    <time datetime="2026-12-22">December 22, 2026</time>
+    <a href="#play">Play on Mac <span aria-hidden="true">↓</span></a>
+  </div>
+</header>
+<figure class="hero" id="film">
+  <div class="split" id="hero-image" style="--fraction:49%">
+    <img class="base" src="media/ride.webp" width="2880" height="1620" fetchpriority="high" alt="Drag across a wireframe jet ski to reveal the game, with the rider airborne beside the Sydney Opera House.">
+    <img class="draft" src="media/frame.webp" width="2880" height="1620" fetchpriority="high" alt="" aria-hidden="true">
+    <div class="handle" aria-hidden="true"><i></i><span><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" fill="none"><path d="M9 7l-5 5 5 5M15 7l5 5-5 5"/></svg></span><i></i></div>
+    <input aria-label="Wireframe coverage. Drag to reveal the rendered game." id="splitter" type="range" min="0" max="100" step="0.2" value="49">
+    <a class="watch" href="https://www.youtube.com/watch?v=uHut1D5Qumg" data-time="0" aria-label="Watch Making Tideway"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" fill="none"><path d="M5 3.8c0-1 1.1-1.6 2-1.1l14 8.2c.9.5.9 1.7 0 2.2l-14 8.2c-.9.5-2-.1-2-1.1z" fill="currentColor" stroke="none"/></svg> Watch the film<span>1:00</span></a>
+  </div>
+  <figcaption class="split-caption"><span>Drag the line to move from wireframe to game.</span>
+    <div class="scenes" role="group" aria-label="Compare a scene">
+     <button type="button" class="choice" aria-label="Jump" data-scene="0" aria-pressed="true">Jump</button><button type="button" class="choice" aria-label="Opera House" data-scene="1" aria-pressed="false">Opera House</button><button type="button" class="choice" aria-label="Harbour" data-scene="2" aria-pressed="false">Harbour</button>
+    </div><a id="takefilm" href="https://www.youtube.com/watch?v=uHut1D5Qumg" aria-label="Watch on YouTube" target="_blank" rel="noopener">YouTube<svg aria-hidden="true" viewBox="0 0 24 24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" fill="none"><path d="M5 19L19 5M6.8 5H19v12.2"/></svg></a></figcaption>
+</figure>
+<div class="prose preface">
+  <p class="standfirst">I pressed jump once. My jet ski left the water twice.</p>
+  <p>So I ran the same line again. Same throttle, same steering, hands off the jump key. The first jump was still there.</p><p>A wave had lifted the hull.</p>
+  <p>I built <em>Tideway</em> because I wanted to see Sydney from a metre above the water. I wanted to skim past the Opera House, catch the wind in Iron Cove and duck between the wharves I’d seen from a ferry.</p>
+  <p>I’d ride a stretch of the harbour, tell Codex or Claude what felt wrong and try the change in Godot. But if I took a corner a little faster the second time, how could I tell what the code had fixed?</p><p>Those two jumps gave me a way to find out.</p>
+  <a class="skiptest" href="#trial">Compare the two rides <span aria-hidden="true">↓</span></a>
+</div>
+<section>
+<div class="section-head prose"><h2 id="harbour">Where does the water start?</h2><button type="button" class="cue" aria-label="Play the film from 00:03" data-time="3.15"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" fill="none"><path d="M5 3.8c0-1 1.1-1.6 2-1.1l14 8.2c.9.5.9 1.7 0 2.2l-14 8.2c-.9.5-2-.1-2-1.1z" fill="currentColor" stroke="none"/></svg><span>00:03</span></button></div>
+<div class="prose"><p>From a ferry, you see a row of finger wharves at Walsh Bay. From a jet ski, you see a series of gaps. Which ones can you turn into? I started with <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> and separated land from water so the game could answer that question.</p><p>For each patch of blue, I wanted to know two things. How close is the shore? How deep is the water? I could measure the first on the map. The second came from a <a href="https://doi.org/10.1594/PANGAEA.885014">depth survey of Sydney Harbour</a>. Along a shallow bank, a wave can steepen. A deep channel can run right beside a vertical sea wall.</p></div>
+<figure class="feature chart" id="layers">
+  <div class="chart-pic">
+    <img width="2400" height="1350" loading="lazy" data-layer="0" class="" src="media/map.webp" alt="A street plan of central Sydney"><img width="2400" height="1350" loading="lazy" data-layer="1" class="current" src="media/shore.webp" alt="Harbour water and wharves highlighted in blue"><img width="2400" height="1350" loading="lazy" data-layer="2" class="" src="media/depth.webp" alt="An exaggerated blue relief of the harbour floor"><img width="2400" height="1350" loading="lazy" data-layer="3" class="" src="media/city.webp" alt="A 3D view of Sydney, the Harbour Bridge and the Opera House">
+  </div>
+  <div class="plate-tools">
+   <div role="group" aria-label="Map layer" class="options"><button type="button" class="choice" aria-label="Streets" data-layerpick="0" aria-pressed="false">Streets</button><button type="button" class="choice" aria-label="Shoreline" data-layerpick="1" aria-pressed="true">Shoreline</button><button type="button" class="choice" aria-label="Seabed" data-layerpick="2" aria-pressed="false">Seabed</button><button type="button" class="choice" aria-label="City" data-layerpick="3" aria-pressed="false">City</button></div>
+   <div class="layer-copy" aria-live="polite">The edge between land and water.</div>
+  </div>
+  <figcaption>Map data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>. Depths adapted from <a href="https://doi.org/10.1594/PANGAEA.885014">Wilson & Power, 2018</a>. The relief is exaggerated vertically. This is a game model.</figcaption>
+</figure>
+</section>
+<section>
+<div class="section-head prose"><h2 id="landmark">A landmark at water level</h2><button type="button" class="cue" aria-label="Play the film from 00:16" data-time="16.34"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" fill="none"><path d="M5 3.8c0-1 1.1-1.6 2-1.1l14 8.2c.9.5.9 1.7 0 2.2l-14 8.2c-.9.5-2-.1-2-1.1z" fill="currentColor" stroke="none"/></svg><span>00:16</span></button></div>
+<div class="prose"><p>I could raise thousands of buildings from their footprints and height estimates. But it only takes one misplaced roof to make Circular Quay feel wrong.</p><p>I started with <a href="https://sketchfab.com/3d-models/sydney-opera-house-317b2d540f0a4f7e8d87dd3b0372712d">Nick Reinhardt’s model of the Sydney Opera House</a>. I adjusted its scale, materials and position on Bennelong Point. Then I moved the camera down to the water. The check was simple. As I rounded the point, did the white shells separate into the shapes I recognised?</p></div>
+<figure class="feature model" id="model">
+  <div class="model-space">
+   <img class="backup" loading="lazy" src="media/opera.webp" width="2400" height="1350" alt="Blue study model of the Sydney Opera House.">
+   <img class="backup up" loading="lazy" src="media/shells.webp" width="2400" height="1350" alt="">
+   <canvas id="sails" tabindex="0" role="img" aria-label="Opera House. Drag left or right to orbit. Arrow keys also rotate the model."></canvas>
+   <span class="model-help"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" fill="none"><path d="M5 15.3c-3.8-1.7-4-4.3.2-6 3.8-1.6 10-1.6 14 .2C23.3 11.3 23 15 14 16m2-3-3 3 3 3"/></svg>Drag to rotate</span>
+   <button type="button" class="reset" aria-label="Reset view" id="reset-model"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" fill="none"><path d="M4 8h5V3M4.8 7.8a8 8 0 1 0 2.4-2.6"/></svg></button>
+  </div>
+  <div class="plate-tools model-tools">
+   <label for="lift">Assembled</label>
+   <input class="control-range" id="lift" type="range" min="0" max="100" value="29" step="1" aria-label="Lift the roof shells">
+   <label for="lift">Exploded view</label>
+  </div>
+  <figcaption>Interactive study based on <a href="https://sketchfab.com/3d-models/sydney-opera-house-317b2d540f0a4f7e8d87dd3b0372712d">Sydney Opera House by Nick Reinhardt</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. The parts separate here to illustrate the game mesh.</figcaption>
+</figure>
+</section>
+
+<section>
+<div class="section-head prose"><h2 id="waves">The waves gave it away</h2><button type="button" class="cue" aria-label="Play the film from 00:28" data-time="28"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" fill="none"><path d="M5 3.8c0-1 1.1-1.6 2-1.1l14 8.2c.9.5.9 1.7 0 2.2l-14 8.2c-.9.5-2-.1-2-1.1z" fill="currentColor" stroke="none"/></svg><span>00:28</span></button></div>
+<div class="prose"><p>From the saddle, the spray looked convincing. Then I pulled the camera back.</p></div>
+<div class="prose revision">
+ <blockquote>“From a distance, you can see the same wave repeating across the harbour.”</blockquote>
+ <div class="replay-row"><span>My note to the AI, translated from Chinese</span>
+ <button type="button" id="replay-edit" aria-controls="water" hidden><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" fill="none"><path d="M4 8h5V3M4.8 7.8a8 8 0 1 0 2.4-2.6"/></svg><span>Replay the change</span></button></div>
+</div>
+<figure class="feature breakers" id="water">
+ <div class="sea-space">
+  <img class="backup" loading="lazy" src="media/crossing.webp" width="1920" height="1080" alt="A blue wave grid with crossing crests.">
+  <canvas id="waveview" role="img" aria-label="A live model of waves moving in two directions."></canvas>
+  <div class="mode" role="group" aria-label="Water view"><button type="button" class="choice" aria-label="Grid" data-surface="0" aria-pressed="true">Grid</button><button type="button" class="choice" aria-label="Reflections" data-surface="1" aria-pressed="false">Reflections</button></div>
+  <button type="button" class="pause-fab" aria-label="Pause waves" id="wavepause"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" fill="none"><path d="M5 3.8c0-1 1.1-1.6 2-1.1l14 8.2c.9.5.9 1.7 0 2.2l-14 8.2c-.9.5-2-.1-2-1.1z" fill="currentColor" stroke="none"/></svg><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" fill="none"><path d="M5.2 3h5v18h-5zm8.6 0h5v18h-5z" stroke="none" fill="currentColor"/></svg></button>
+ </div>
+ <div class="plate-tools water-tools"><label for="angle">Crossing angle</label><input class="control-range" id="angle" type="range" min="0" max="100" value="0" step="1" aria-label="Crossing angle"><output for="angle" id="degrees">0°</output><div class="presets" role="group" aria-label="Compare wave directions"><button type="button" class="choice" aria-label="Parallel" data-preset="0" aria-pressed="true">Parallel</button><button type="button" class="choice" aria-label="Crossing" data-preset="65" aria-pressed="false">Crossing</button></div></div>
+ <figcaption>Start at 0° to see the repeating rows. Drag to 65° or choose Crossing, then switch to Reflections for the view from water level. This simplified model uses the game’s short waves and sky.</figcaption>
+</figure>
+<div class="prose"><p>I asked the coding assistant to mix waves travelling in different directions. At 65°, watch one crest cross another. For a moment they lift a small peak between them, then it’s gone.</p><p>In the game, I mixed long swells with shorter chop and let headlands shelter parts of the harbour from the wind. Small ripples broke the sky’s reflection into flecks of light.</p></div>
+</section>
+<section>
+<div class="section-head prose"><h2 id="experiment">Two jumps. One keypress.</h2><button type="button" class="cue" aria-label="Play the film from 00:38" data-time="38.12"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" fill="none"><path d="M5 3.8c0-1 1.1-1.6 2-1.1l14 8.2c.9.5.9 1.7 0 2.2l-14 8.2c-.9.5-2-.1-2-1.1z" fill="currentColor" stroke="none"/></svg><span>00:38</span></button></div>
+<div class="prose"><p>How do you make the water matter to the rider? I measured its height in five places under the jet ski. The centre tells me how high the water is. The bow and stern tell me which way the hull should pitch. The difference between left and right makes it roll.</p><p>At speed, the bow can lift over a crest and carry on rising as the water drops away. I wanted to know if that was what I’d felt on the test ride.</p><p>I replayed 2.5 seconds of throttle and steering twice. I changed one thing. In the run on the right, I tapped <kbd>G</kbd> once.</p><p>At 0.67 seconds, both jet skis were about 57 cm above the water. At 1.75 seconds, the one on the right was 60 cm up. The one on the left was back on the surface.</p></div>
+<figure class="feature test" id="trial">
+ <div class="twin-labels">
+  <div><span>No jump input</span><output id="offread">57 cm</output></div>
+  <div><span>One press of G</span><output id="onread">57 cm</output></div>
+ </div>
+ <div class="twin">
+  <video id="duet" preload="none" muted playsinline webkit-playsinline tabindex="-1" aria-label="Comparison of two game captures. The left run removes the jump key." poster="media/test-swell.jpg"><source src="media/the-test.mp4" type="video/mp4"></video>
+  <svg id="spots" viewBox="0 0 2880 990" aria-hidden="true"></svg>
+  <span id="key" hidden>G</span>
+ </div>
+ <div class="plot" id="plot">
+  <svg aria-hidden="true" viewBox="0 0 900 134" preserveAspectRatio="none" id="track"></svg>
+  <div id="cursor"></div>
+  <label class="sr" for="sample">Scrub the two test rides</label>
+  <input class="control-range" id="sample" type="range" min="0" max="150" value="40" step="1" aria-label="Ride position">
+ </div>
+ <div class="playrow">
+   <button type="button" class="trial-play" aria-label="Play comparison at half speed" id="trialplay"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" fill="none"><path d="M5 3.8c0-1 1.1-1.6 2-1.1l14 8.2c.9.5.9 1.7 0 2.2l-14 8.2c-.9.5-2-.1-2-1.1z" fill="currentColor" stroke="none"/></svg><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" fill="none"><path d="M5.2 3h5v18h-5zm8.6 0h5v18h-5z" stroke="none" fill="currentColor"/></svg></button>
+   <span class="timer"><span id="readtime">0.67</span> / 2.50 s</span>
+   <span class="half">0.5×</span>
+   <div class="seeks" role="group" aria-label="Jump to a peak"><button type="button" class="choice" aria-label="First jump" data-peak="40" aria-pressed="true">First jump</button><button type="button" class="choice" aria-label="Second jump" data-peak="105" aria-pressed="false">Second jump</button></div>
+ </div>
+ <details class="probe" id="probe">
+  <summary>Show the five water samples</summary>
+  <table><caption>Water height relative to the game’s sea level, in centimetres</caption>
+    <thead><tr><th scope="col">Ride</th><th scope="col">Bow</th><th scope="col">Centre</th><th scope="col">Stern</th><th scope="col">Left</th><th scope="col">Right</th></tr></thead>
+    <tbody><tr><th scope="row">No G</th><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr><tr><th scope="row">With G</th><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr></tbody>
+  </table>
+  <p>The dots stay on the surface when the hull lifts. Scrub the graph to track the wave under each jet ski. <a href="https://github.com/GoGoDuck912/Tideway/blob/v0.15.0/game/harbour.gd#L2124-L2168">Read the takeoff code ↗</a> · <a href="https://www.youtube.com/shorts/B30wB-JTDOQ">Watch the single run with both jumps ↗</a></p>
+ </details>
+ <figcaption>Drag the graph to compare 2.5 seconds of gameplay at half speed. The curves show the game’s calculated height above the water, sampled 60 times a second and rounded here to the nearest centimetre.</figcaption>
+</figure>
+<div class="prose"><p>That gave me a much better test for a change to the code. I could keep the inputs fixed and compare exactly where the hull left the water. I still had to ride it to decide whether it felt right.</p></div>
+</section>
+<section class="outro">
+<div class="section-head prose"><h2 id="play">Pick a ferry. Find your line.</h2><button type="button" class="cue" aria-label="Play the film from 00:48" data-time="48.1"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" fill="none"><path d="M5 3.8c0-1 1.1-1.6 2-1.1l14 8.2c.9.5.9 1.7 0 2.2l-14 8.2c-.9.5-2-.1-2-1.1z" fill="currentColor" stroke="none"/></svg><span>00:48</span></button></div>
+<div class="prose"><p><a href="https://github.com/GoGoDuck912/Tideway">Tideway</a> runs offline on Apple silicon Macs and is free to play. On the title screen, press <kbd>F3</kbd> to board a ferry. When a bay catches your eye, press <kbd>Return</kbd> to start a jet ski ride nearby. Or switch to a windsurf board with <kbd>B</kbd>. Hold <kbd>W</kbd> to sheet in and tap <kbd>X</kbd> to gybe. You can explore Iron Cove or follow the Parramatta River west to Sydney Olympic Park.</p></div>
+<div class="cta prose"><a class="primary" href="https://github.com/GoGoDuck912/Tideway/releases/download/v0.15.0/Tideway-0.15.0-macOS-arm64.zip">Download for Apple silicon <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" fill="none"><path d="M12 2v13m-5-5 5 5 5-5M4 15v5h16v-5"/></svg></a><a href="https://github.com/GoGoDuck912/Tideway">View source <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" fill="none"><path d="M5 19L19 5M6.8 5H19v12.2"/></svg></a></div>
+<div class="small prose">v0.15.0 · 1.39 GiB download. Allow 5 GB for the download, game and shader cache. First launch can take a few minutes. The app is signed locally and hasn’t been notarised by Apple. If macOS blocks it, use the source build guide. <a href="https://github.com/GoGoDuck912/Tideway/blob/v0.15.0/docs/BUILD.md">Build from source</a></div>
+<figure class="sundown"><img src="media/harbour.webp" width="2880" height="1620" alt="Ferries and a sailboat crossing the harbour at sunset between the Opera House and the Harbour Bridge." loading="lazy"></figure>
+</section>
+
+<aside class="notes prose">
+ <h2>How this story was made</h2>
+ <p>Tideway is my independent project. I built it in Godot with AI assistance in programming, artwork and testing. The film combines in-engine footage with animated diagrams and condenses the development process into a minute. I mixed the AI-assisted score and sound effects with audio from the game. The two-run comparison comes from a separate test in the released game.</p>
+ <p>The original game code is available under the MIT licence. Maps, meshes, textures and recordings have separate terms. <a href="credits.html">Sources and credits</a> · <a href="https://github.com/GoGoDuck912/Tideway/releases/tag/v0.15.0">Release files</a> · <a href="https://openai.com/index/voyager/">Visual inspiration</a></p>
+<p><a href="https://www.youtube.com/watch?v=uHut1D5Qumg">Watch the film</a> · <a href="https://www.youtube.com/shorts/B30wB-JTDOQ">Two jumps in 12 seconds</a> · <a href="media/Making-Tideway.en.srt" download>English captions</a> · <a href="media/Making-Tideway.zh-Hans.srt" download>Chinese captions</a></p>
+</aside>
+</article>
+</main>
+<footer class="article-footer">
+ <div class="wrap">
+  <div class="foot-grid">
+   <div>
+    <h2>Share the ride</h2>
+    <p>Share the story, send the <a href="https://www.youtube.com/watch?v=uHut1D5Qumg" data-time="0">one-minute film</a> or link straight to the <a href="#trial">jump test</a>.</p>
+   </div>
+   <nav aria-label="Share this story" class="share-row">
+    <a class="share-btn" href="https://twitter.com/intent/tweet?text=I+pressed+jump+once.+My+jet+ski+left+the+water+twice.+Making+Tideway%2C+a+game+set+on+Sydney+Harbour+by+Peike+Li.&amp;url=https%3A%2F%2Fgogoduck912.github.io%2Fblog%2Fmaking-tideway%2F" target="_blank" rel="noopener noreferrer">Share on X</a>
+    <a class="share-btn" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fgogoduck912.github.io%2Fblog%2Fmaking-tideway%2F" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+    <button class="share-btn" data-copy="" type="button" hidden>Copy story link</button>
+    <button class="share-btn" data-copy="#watch" type="button" hidden>Copy film link</button>
+    <button class="share-btn" data-copy="#trial" type="button" hidden>Copy jump test</button>
+   </nav>
+  </div>
+  <div role="status" id="copyStatus"></div>
+  <div class="tail"><span>© 2026 <a href="/">Peike Li</a></span>
+   <nav aria-label="More from Peike Li"><a href="/blog/">All writing</a><a href="credits.html">Credits</a><a href="#top">Back to top ↑</a></nav>
+  </div>
+ </div>
+</footer>
+<dialog id="cinema" aria-label="Making Tideway film">
+ <div class="cinema-head">
+  <span>Making Tideway</span>
+  <a id="direct" href="https://www.youtube.com/watch?v=uHut1D5Qumg" target="_blank" rel="noopener">Watch on YouTube ↗</a>
+  <button type="button" class="exit" aria-label="Close film" id="close" autofocus><svg aria-hidden="true" viewBox="0 0 24 24" stroke="currentColor" stroke-linecap="round" stroke-width="1.8" fill="none"><path d="M5 5L19 19M5 19L19 5"/></svg></button>
+ </div>
+ <div id="screen" data-embed="https://www.youtube-nocookie.com/embed/uHut1D5Qumg"></div>
+</dialog>
+<noscript><p class="prose">Watch the <a href="https://www.youtube.com/watch?v=uHut1D5Qumg">film on YouTube</a>. Enable JavaScript to try the interactive models.</p></noscript>
+</body>
+</html>
