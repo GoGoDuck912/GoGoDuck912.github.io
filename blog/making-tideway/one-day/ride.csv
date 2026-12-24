@@ -1,0 +1,38 @@
+gate,next_marker,capture_second,source_frame_index,km_ridden,frames_last_1s,speed_kmh
+1,The Rocks,7,236,0.057,35,56.2
+2,Opera House,20,680,0.249,33,45.5
+3,Bennelong Point,34,1157,0.443,40,53.1
+4,Farm Cove,50,1809,0.696,41,61.2
+5,Fort approach,65,2355,0.981,30,61.0
+6,Fort Denison,81,2864,1.304,39,60.1
+7,Garden Island,94,3396,1.548,43,63.0
+8,Cremorne,111,4103,1.837,33,69.7
+9,Robertsons Point,130,4775,2.278,42,58.2
+10,Athol Bay,144,5366,2.531,43,71.0
+11,Taronga,161,6116,2.882,44,74.4
+12,Bradleys Head,180,6953,3.256,43,54.2
+13,Athol turn,195,7570,3.462,37,58.0
+14,Light approach,213,8243,3.773,44,59.2
+15,Bradleys Light,228,8898,4.045,46,63.7
+16,Booraghee,244,9637,4.336,49,55.9
+17,Taylors Bay,260,10386,4.61,40,66.6
+18,Chowder Head,276,11026,4.953,33,91.1
+19,Chowder Bay,299,11780,5.535,35,87.7
+20,Georges Head,316,12394,5.946,43,56.9
+21,Eastern Channel,330,13026,6.216,49,87.0
+22,Middle Head,348,13901,6.653,48,88.4
+23,Watsons Bay,368,14827,7.14,39,66.2
+24,The Sound,385,15499,7.493,46,82.7
+25,Hornby,403,16349,7.927,48,91.9
+26,Sydney Heads,424,17316,8.429,34,58.2
+27,Middle Harbour,441,17927,8.697,44,66.3
+28,North Harbour,468,19106,9.335,37,77.3
+29,Quarantine Head,487,19821,9.765,47,78.8
+30,Cannae Point,509,20809,10.267,45,70.9
+31,Dobroyd Head,526,21575,10.629,48,74.8
+32,Manly Point,547,22536,11.117,43,60.0
+33,Little Manly,563,23204,11.474,35,58.3
+34,East Channel,579,23790,11.742,42,48.3
+35,Manly Cove,593,24358,11.943,41,53.0
+36,Wharf approach,609,25009,12.198,39,46.3
+37,Manly Wharf,619,25375,12.329,35,47.8

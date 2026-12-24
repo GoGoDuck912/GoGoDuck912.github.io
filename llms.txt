@@ -20,7 +20,7 @@
 
 ## Blog
 
-- [Sydney Harbour, playable.](https://gogoduck912.github.io/blog/making-tideway/) — Tideway, an open-world game at 1:1 map scale on a 16 GB MacBook Pro. Includes uncut gameplay, six frame-time measurements, a one-minute film and interactive water experiments with Godot, Blender, Astra and Fable.
+- [Sydney Harbour, playable.](https://gogoduck912.github.io/blog/making-tideway/) — Tideway, an open-world game at 1:1 map scale on a 16 GB MacBook Pro. Includes uncut gameplay, six frame-time measurements, a one-minute film and interactive water experiments with Godot, Blender, Astra and Fable. [The one-day build](https://gogoduck912.github.io/blog/making-tideway/one-day/) compares the first playable game with the free Mac release and includes 37 views and frame times from an uncut 12.35 km ride.
 - [Half the 'AI APIs' You're Buying Are Lying to You](https://gogoduck912.github.io/blog/middlemen/): Investigation into the AI API middleman economy, where 45% of audited providers serve fake models and some routers inject malware
 - [World Models: Three Fights, One Question](https://gogoduck912.github.io/blog/world-model-debates/): Whether to generate pixels, whether video models grasp physics, whether an LLM is already a world model -- three debates that are really one
 - [Time Is the Missing Modality](https://gogoduck912.github.io/blog/time-aware-llm/): Three labs call their models "time-aware" and mean three different things; naming it correctly defines the next era of LLM design

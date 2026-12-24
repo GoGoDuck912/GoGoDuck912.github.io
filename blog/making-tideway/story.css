@@ -461,6 +461,9 @@ dialog.tall::backdrop{background:rgba(5,9,17,.965)}
 .split{background:#1958bb;border-radius:4px}
 .watch{font-weight:600;box-shadow:0 3px 22px #001a5133;letter-spacing:-.01em}
 .watch:hover{color:#fff;background:var(--blue)}
+.watch:hover span{color:#e6ecff}
+@media(max-width:760px){.hero .watch{background:#1456ee;color:#fff}.hero .watch span{color:#e6ecff}.hero .watch:hover{background:#0c42cf}}
+@media(max-width:370px){.headline .byline>a.ride-jump{margin-right:0}.headline .byline>a.ride-jump svg{display:none}}
 .split-caption a{font-weight:600;font-size:14px}
 .split-caption a svg{width:15px;height:15px}
 .split-caption .choice,.cue{font-weight:600}
