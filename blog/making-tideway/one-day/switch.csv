@@ -1,0 +1,5 @@
+event,capture_time_s,mode,east_m,south_m,speed_kmh,air_m,image
+last trailer capture,4.07629,trailer,-454.444672,-461.179718,99.972,1.686317,trailer.jpg
+immediately before Return,,trailer,-454.444672,-461.179718,99.972,1.686317,
+immediately after Return,,free ride,-454.444672,-461.179718,99.972,1.686317,
+first player capture,4.196368,free ride,-451.784637,-460.382263,99.972,1.639219,rider.jpg

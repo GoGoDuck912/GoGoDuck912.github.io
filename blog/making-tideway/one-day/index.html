@@ -249,6 +249,42 @@ footer nav{display:flex;gap:20px;flex-wrap:wrap}
 @media(min-width:941px) and (max-width:1120px){
  .lead figure{align-self:center;padding-top:0}
 }
+.handoff{display:grid;grid-template-columns:39fr 61fr;align-items:center;gap:30px clamp(32px,4.1vw,72px)}
+.fly-text .copy{margin:16px 0 20px}
+.key-measure{border-block:1px solid #d7dde7;padding:14px 0 17px}
+.key-measure>p{color:#516072;font:500 12px/1.35 var(--mono);letter-spacing:.07em;text-transform:uppercase}
+.key-measure dl{display:flex;gap:clamp(25px,4vw,68px);margin-top:8px}
+.key-measure dl>div{display:flex;flex-direction:column-reverse;gap:5px}
+.key-measure dt{font:500 14px/1.1 var(--sans);color:#434e5e}
+.key-measure dd{font:600 clamp(28px,2.45vw,38px)/1.1 var(--mono);color:var(--ink);letter-spacing:-.058em;white-space:nowrap}
+.key-measure dd span{font:500 16px/1 var(--mono);letter-spacing:-.01em;color:#3f4f64;margin-left:-6px}
+.take-tip,.take-jump{font:400 16px/1.5 var(--sans);margin-top:17px;color:#424a56}
+.take-jump{display:flex;gap:8px 24px;flex-wrap:wrap}
+.take-jump a{white-space:nowrap}
+.switch-panel{margin:0}
+.handoff .swap-cam{margin:0;padding:0;color:var(--ink)}
+.handoff .swap-cam summary{display:block;list-style:none;width:100%;padding:0;border:1px solid #d7dce5;overflow:hidden;background:#f5f8fe;border-radius:6px;cursor:pointer;color:var(--ink);touch-action:manipulation}
+.swap-cam summary::-webkit-details-marker{display:none}
+.swap-cam summary:focus-visible{outline:3px solid var(--blue);outline-offset:4px}
+.switch-frame{display:grid;width:100%;aspect-ratio:16/9;background:#132f4d}
+.switch-frame img{display:block;grid-area:1/1;width:100%;height:auto;aspect-ratio:16/9}
+.swap-cam:not([open]) .view-b,.swap-cam[open] .view-a{visibility:hidden}
+.cam-name,.cam-toggle{display:grid;align-items:center}
+.cam-name>span,.cam-toggle>.view-a,.cam-toggle>.view-b{grid-area:1/1}
+.key-switch{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:13px clamp(14px,1.5vw,23px)}
+.cam-name{font:600 clamp(16px,1.45vw,20px)/1.2 var(--sans);letter-spacing:-.025em}
+.cam-toggle{color:white;background:var(--blue);border-radius:35px;grid-template-columns:auto auto;gap:13px;min-height:43px;justify-items:center;padding:10px 18px;font:600 15px/1.25 var(--sans)}
+.cam-toggle [aria-hidden]{font:500 20px/1 var(--sans)}
+.handoff summary:hover .cam-toggle{background:#05389e}
+.swap-cam .next-ride{position:absolute;width:1px;height:1px;padding:0;clip-path:inset(50%);white-space:nowrap;overflow:hidden}
+.handoff .switch-panel .note{margin-top:12px;max-width:none}
+@media(max-width:965px){.handoff{grid-template-columns:1fr;gap:20px}.handoff .fly-text{display:contents}.handoff .copy{margin:0}.handoff .switch-panel{grid-row:3}.take-tip,.take-jump{margin-top:0}.key-measure{display:flex;align-items:center;gap:6vw}.key-measure dl{margin:0;flex:1;gap:9vw}.key-measure>p{max-width:12ch}}
+@media(max-width:540px){.key-measure{display:block}.key-measure dl{margin-top:8px;gap:10vw}.key-measure>p{max-width:100%}.key-switch{padding:10px 12px}.cam-toggle{font-size:14px;gap:8px;padding:9px 12px;min-height:42px}.cam-toggle [aria-hidden]{font-size:17px}.cam-name{font-size:15px}.take-jump{font-size:15px;gap:8px 18px}}
+@media(max-width:364px){.key-switch{padding:9px}.cam-toggle{font-size:13px;padding:9px 10px;gap:6px}.cam-name{font-size:14px}.take-jump{font-size:14px;gap:10px}.key-measure dl{gap:8vw}}
+@media(max-width:324px){.key-switch{flex-direction:column}.cam-toggle{width:100%;display:grid;justify-content:center}.key-measure dd{font-size:24px}.key-measure dt{font-size:13px}}
+.lead-copy p a[href="#takeover"]{display:inline-block;white-space:nowrap;text-underline-offset:3px}
+.lead-copy .full-word{white-space:nowrap}
+@media(min-width:1121px){.lead-copy h1{font-size:clamp(45px,3.8vw,52px)}}
 </style>
 <noscript><style>.js{display:none!important}</style></noscript>
 </head>
@@ -270,8 +306,8 @@ footer nav{display:flex;gap:20px;flex-wrap:wrap}
  <div class="lead">
   <div class="lead-copy">
    <div class="tag"><span aria-hidden="true">Tideway &nbsp;·&nbsp; Astra + Fable × Blender × Godot</span><span style="position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden">Tideway, built with Astra, Fable, Blender and Godot</span></div>
-   <h1 aria-label="How I made an open-world game in one day!">How I Made an Open-World Game <em>in ONE Day!</em></h1>
-   <p>By the end of day one, I could race a jet ski 14.4&nbsp;km across Sydney Harbour to Manly. Then I kept building. On an Apple silicon Mac you can play for free and take over the trailer mid-jump.</p>
+   <h1 aria-label="How I made an open-world game in one day!">How I Made an <span class="full-word">Open-World</span> Game <em>in ONE Day!</em></h1>
+   <p>By the end of day one, I could race a jet ski 14.4&nbsp;km across Sydney Harbour to Manly. Then I kept building. On an Apple silicon Mac you can play for free and <a href="#takeover">take over the trailer</a> mid-jump.</p>
   </div>
   <figure id="film">
    <a class="screen" id="watch" href="https://www.youtube.com/watch?v=xMz8HqfzAzg" aria-label="Watch the one-day build film">
@@ -307,10 +343,41 @@ footer nav{display:flex;gap:20px;flex-wrap:wrap}
    </figure>
    <figure>
     <img src="latest.webp" width="976" height="549" loading="lazy" decoding="async" alt="The same bridge in the later game, with a new rider, a detailed skyline and a foamy wake.">
-    <figcaption><strong>Today &nbsp;·&nbsp; 60 starts and 15 courses</strong>Ride from Manly to Sydney Olympic Park. In the game, press <kbd>Shift</kbd> + <kbd>P</kbd> at the title screen, then <kbd>Return</kbd> during the jump to take control.</figcaption>
+    <figcaption><strong>Today &nbsp;·&nbsp; 60 starts and 15 courses</strong>Ride from Manly to Sydney Olympic Park. At the same bridge, look at the skyline and the trail of foam behind the jet ski.</figcaption>
    </figure>
   </div>
   <div class="note details">I made Tideway with Astra and Fable in Codex and Claude, plus Godot 4 and Blender. A metre on the map is a metre in the game. Buildings and boat traffic are approximate.</div>
+ </section>
+ <section class="handoff" id="takeover" aria-labelledby="take-heading">
+  <div class="fly-text">
+   <h2 id="take-heading">Take over the in-game trailer</h2>
+   <p class="copy">I hit <kbd>Return</kbd> in mid-air. The camera swung behind me and suddenly I had to land the jet ski.</p>
+   <div class="key-measure">
+    <p>At the keypress</p>
+    <dl>
+     <div><dt>Speed</dt><dd>99.97 <span>km/h</span></dd></div>
+     <div><dt>Above the water</dt><dd>1.69 <span>m</span></dd></div>
+    </dl>
+   </div>
+   <p class="take-tip">In Tideway on Mac, press <kbd>Shift</kbd> + <kbd>P</kbd> at the title screen. Use the arrow keys to find a riding shot, then press <kbd>Return</kbd> to take control.</p>
+   <p class="take-jump"><a href="https://www.youtube.com/shorts/owgcOZqYSMU">Watch the jump · 9s <span aria-hidden="true">↗</span></a><a href="https://www.youtube.com/watch?v=5vTLgayQIDg">How to play · 38s <span aria-hidden="true">↗</span></a></p>
+  </div>
+  <figure class="switch-panel">
+   <details class="swap-cam">
+    <summary>
+     <span class="switch-frame">
+      <img class="view-a" width="1280" height="720" loading="lazy" src="trailer.jpg" alt="Side view of the jet ski in mid-air beside the Sydney Opera House.">
+      <img class="view-b" width="1280" height="720" loading="lazy" src="rider.jpg" alt="The next capture from behind the rider, with a course map and the speedometer reading 100 km/h.">
+     </span>
+     <span class="key-switch">
+      <span class="cam-name"><span class="view-a">Trailer view</span><span class="view-b">Player view</span></span>
+      <span class="cam-toggle"><span class="view-a">Show player view</span><span class="view-b">Show trailer view</span><span aria-hidden="true">↵</span></span>
+     </span>
+    </summary>
+    <p class="next-ride">The speedometer rounds 99.97 km/h to 100.</p>
+   </details>
+   <figcaption class="note">Two captures from an input replay on my Mac, 120&nbsp;ms apart. At the instant control changed hands, position, speed and height stayed the same. <a href="switch.csv" download>Game log (CSV)</a></figcaption>
+  </figure>
  </section>
  <section id="ride" aria-labelledby="machine">
   <div class="head-row">
